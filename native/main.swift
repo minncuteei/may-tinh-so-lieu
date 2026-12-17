@@ -39,7 +39,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
         window.titleVisibility = .hidden
         window.titlebarAppearsTransparent = true
         window.isMovableByWindowBackground = true
-        window.minSize = NSSize(width: 820, height: 680)
+        window.minSize = NSSize(width: 380, height: 480)
         window.isReleasedWhenClosed = false
         window.setFrameAutosaveName("MayTinhSoLieuWindowV3")
 
@@ -118,7 +118,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
               let body = message.body as? [String: Any],
               let action = body["action"] as? String else { return }
 
-        if action == "checkUpdate" {
+        if action == "startDrag" {
+            DispatchQueue.main.async { [weak self] in
+                if let event = NSApp.currentEvent {
+                    self?.window?.performDrag(with: event)
+                }
+            }
+        } else if action == "checkUpdate" {
             checkForUpdates()
         } else if action == "startUpdate", let zipUrl = body["zipUrl"] as? String, let newVer = body["version"] as? String {
             downloadAndApplyUpdate(zipUrlString: zipUrl, newVersion: newVer)

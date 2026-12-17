@@ -760,6 +760,15 @@
   const updaterBridge = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.appUpdater;
   if (updaterBridge) {
     document.body.classList.add('native-window');
+    document.addEventListener('mousedown', (e) => {
+      if (e.button !== 0) return;
+      if (e.target.closest('button, textarea, input, select, a, .history-item, .key, .mini-btn, .icon-btn, .update-pill')) {
+        return;
+      }
+      if (e.clientY <= 44 || e.target.closest('.card-header, .history-header, .brand')) {
+        updaterBridge.postMessage({ action: 'startDrag' });
+      }
+    });
     const updateBannerBtn = document.getElementById('updateBannerBtn');
     const updateBannerLabel = document.getElementById('updateBannerLabel');
     const updateModal = document.getElementById('updateModal');
