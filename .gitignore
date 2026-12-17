@@ -1,7 +1,6 @@
 .server.pid
 server.log
 *.app/
-*.dmg
 native/dmg_stage/
 native/AppIcon.iconset/
 native/icon_1024.png
