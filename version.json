@@ -1,6 +1,6 @@
 {
-  "version": "1.0.5",
-  "notes": "Hỗ trợ kéo di chuyển cửa sổ từ vùng trên và tự do kéo to/nhỏ kích thước",
+  "version": "1.0.6",
+  "notes": "Khi thu hẹp cửa sổ sẽ tự ẩn bảng Lịch sử bên dưới, chỉ hiện gọn phần máy tính",
   "zip_url": "https://raw.githubusercontent.com/minncuteei/may-tinh-so-lieu/main/updates/web.zip",
   "dmg_url": "https://github.com/minncuteei/may-tinh-so-lieu/releases/latest/download/calculator.dmg"
 }
