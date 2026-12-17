@@ -16,8 +16,8 @@ swiftc -O -framework Cocoa -framework WebKit \
   "$PROJ/native/main.swift" \
   -o "$APP_LOCAL/Contents/MacOS/MayTinhSoLieu"
 
-cp "$PROJ/index.html" "$PROJ/styles.css" "$PROJ/app.js" "$PROJ/version.json" "$APP_LOCAL/Contents/Resources/web/"
-cp -R "$PROJ/static" "$APP_LOCAL/Contents/Resources/web/"
+cp "$PROJ/src/index.html" "$PROJ/src/styles.css" "$PROJ/src/app.js" "$PROJ/version.json" "$APP_LOCAL/Contents/Resources/web/"
+cp -R "$PROJ/src/static" "$APP_LOCAL/Contents/Resources/web/"
 cp "$PROJ/native/AppIcon.icns" "$APP_LOCAL/Contents/Resources/AppIcon.icns"
 
 APP_VER=$(/usr/bin/python3 -c "import json; print(json.load(open('$PROJ/version.json'))['version'])")
