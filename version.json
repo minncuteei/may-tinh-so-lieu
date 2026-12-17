@@ -1,6 +1,6 @@
 {
-  "version": "1.0.3",
-  "notes": "Bỏ nền trắng xung quanh, giao diện tràn sát mép cửa sổ như Calculator macOS",
+  "version": "1.0.4",
+  "notes": "Tăng chiều cao cửa sổ app (700px) hiển thị trọn vẹn 6 hàng nút và chân trang",
   "zip_url": "https://raw.githubusercontent.com/minncuteei/may-tinh-so-lieu/main/updates/web.zip",
   "dmg_url": "https://github.com/minncuteei/may-tinh-so-lieu/releases/latest/download/calculator.dmg"
 }

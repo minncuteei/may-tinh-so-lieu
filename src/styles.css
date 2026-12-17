@@ -137,8 +137,14 @@ body.native-window .app-shell {
   box-shadow: none;
 }
 
-body.native-window .calculator-card {
-  padding-top: 36px;
+body.native-window .calculator-card,
+body.native-window .history-card {
+  padding: 36px 24px 20px;
+}
+
+body.native-window .value-row {
+  min-height: 80px;
+  max-height: 150px;
 }
 
 .app-shell.phone-only {

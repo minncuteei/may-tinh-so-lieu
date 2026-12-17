@@ -20,8 +20,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
         syncBundledWebIfNeeded()
 
         let screenFrame = NSScreen.main?.visibleFrame ?? NSRect(x: 0, y: 0, width: 1440, height: 900)
-        let width: CGFloat = min(1040, screenFrame.width * 0.85)
-        let height: CGFloat = min(636, screenFrame.height * 0.85)
+        let width: CGFloat = min(1040, screenFrame.width * 0.88)
+        let height: CGFloat = min(700, screenFrame.height * 0.88)
         let rect = NSRect(
             x: screenFrame.midX - width / 2,
             y: screenFrame.midY - height / 2,
@@ -39,9 +39,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
         window.titleVisibility = .hidden
         window.titlebarAppearsTransparent = true
         window.isMovableByWindowBackground = true
-        window.minSize = NSSize(width: 760, height: 580)
+        window.minSize = NSSize(width: 820, height: 680)
         window.isReleasedWhenClosed = false
-        window.setFrameAutosaveName("MayTinhSoLieuWindowV2")
+        window.setFrameAutosaveName("MayTinhSoLieuWindowV3")
 
         let userContent = WKUserContentController()
         userContent.add(self, name: "appUpdater")
