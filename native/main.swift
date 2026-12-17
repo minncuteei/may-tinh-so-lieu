@@ -20,8 +20,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
         syncBundledWebIfNeeded()
 
         let screenFrame = NSScreen.main?.visibleFrame ?? NSRect(x: 0, y: 0, width: 1440, height: 900)
-        let width = min(1060, max(860, screenFrame.width * 0.72))
-        let height = min(660, max(620, screenFrame.height * 0.72))
+        let width: CGFloat = min(1040, screenFrame.width * 0.85)
+        let height: CGFloat = min(636, screenFrame.height * 0.85)
         let rect = NSRect(
             x: screenFrame.midX - width / 2,
             y: screenFrame.midY - height / 2,
@@ -31,14 +31,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
 
         window = NSWindow(
             contentRect: rect,
-            styleMask: [.titled, .closable, .miniaturizable, .resizable],
+            styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
             backing: .buffered,
             defer: false
         )
         window.title = "Máy Tính Số Liệu"
-        window.minSize = NSSize(width: 480, height: 640)
+        window.titleVisibility = .hidden
+        window.titlebarAppearsTransparent = true
+        window.isMovableByWindowBackground = true
+        window.minSize = NSSize(width: 760, height: 580)
         window.isReleasedWhenClosed = false
-        window.setFrameAutosaveName("MayTinhSoLieuMainWindow")
+        window.setFrameAutosaveName("MayTinhSoLieuWindowV2")
 
         let userContent = WKUserContentController()
         userContent.add(self, name: "appUpdater")

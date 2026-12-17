@@ -759,6 +759,7 @@
   // --- Native macOS App Auto-Updater ---
   const updaterBridge = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.appUpdater;
   if (updaterBridge) {
+    document.body.classList.add('native-window');
     const updateBannerBtn = document.getElementById('updateBannerBtn');
     const updateBannerLabel = document.getElementById('updateBannerLabel');
     const updateModal = document.getElementById('updateModal');

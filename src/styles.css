@@ -124,6 +124,23 @@ body {
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
 }
 
+body.native-window {
+  padding: 0;
+  align-items: stretch;
+}
+
+body.native-window .app-shell {
+  width: 100vw;
+  min-height: 100vh;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+body.native-window .calculator-card {
+  padding-top: 36px;
+}
+
 .app-shell.phone-only {
   width: min(580px, 95vw);
   grid-template-columns: 1fr;
