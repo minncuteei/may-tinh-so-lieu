@@ -772,6 +772,7 @@
     const updateNowBtn = document.getElementById('updateNowBtn');
 
     let latestUpdateInfo = null;
+    let notifiedVersion = null;
 
     window.__onUpdateCheckResult = (res) => {
       if (!res || !res.ok || !res.hasUpdate) return;
@@ -780,6 +781,10 @@
       updateBannerBtn.hidden = false;
       updateModalTitle.textContent = `Cập nhật lên v${res.latestVersion}`;
       updateModalNotes.textContent = res.notes || `Phiên bản hiện tại: v${res.currentVersion}`;
+      if (notifiedVersion !== res.latestVersion) {
+        notifiedVersion = res.latestVersion;
+        showToast(`Có bản cập nhật mới v${res.latestVersion} — bấm nút ở góc trên để cập nhật`);
+      }
     };
 
     window.__onUpdateProgress = (data) => {
@@ -821,5 +826,11 @@
     setTimeout(() => {
       updaterBridge.postMessage({ action: 'checkUpdate' });
     }, 600);
+    setInterval(() => {
+      updaterBridge.postMessage({ action: 'checkUpdate' });
+    }, 5 * 60 * 1000);
+    window.addEventListener('focus', () => {
+      updaterBridge.postMessage({ action: 'checkUpdate' });
+    });
   }
 })();

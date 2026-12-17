@@ -20,8 +20,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
         syncBundledWebIfNeeded()
 
         let screenFrame = NSScreen.main?.visibleFrame ?? NSRect(x: 0, y: 0, width: 1440, height: 900)
-        let width = min(1320, max(980, screenFrame.width * 0.84))
-        let height = min(860, max(720, screenFrame.height * 0.86))
+        let width = min(1060, max(860, screenFrame.width * 0.72))
+        let height = min(660, max(620, screenFrame.height * 0.72))
         let rect = NSRect(
             x: screenFrame.midX - width / 2,
             y: screenFrame.midY - height / 2,
