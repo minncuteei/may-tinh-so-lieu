@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Máy Tính Số Liệu</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <main class="calculator-card phone-frame" aria-label="Máy tính số liệu">
+      <div class="phone-notch" aria-hidden="true">
+        <span class="phone-speaker"></span>
+        <span class="phone-camera"></span>
+      </div>
+      <header class="card-header">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <h1>Máy Tính Số Liệu</h1>
+        </div>
+        <div class="header-actions">
+          <button id="updateBannerBtn" class="update-pill" type="button" hidden title="Có bản cập nhật mới">
+            <span id="updateBannerLabel">Cập nhật</span>
+          </button>
+          <button id="historyToggle" class="icon-btn" type="button" title="Ẩn / Hiện bảng Lịch sử" aria-label="Ẩn hoặc hiện bảng lịch sử">
+            <span>🕒</span>
+          </button>
+          <button id="themeToggle" class="icon-btn" type="button" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng hoặc Tối">
+            <span id="themeIcon">☀️</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="display-panel" aria-live="polite">
+        <div class="expression-row">
+          <span id="expressionText" class="expression-text"></span>
+        </div>
+        <div class="value-row">
+          <textarea
+            id="displayValue"
+            class="display-value"
+            rows="1"
+            spellcheck="false"
+            autocomplete="off"
+            aria-label="Màn hình biểu thức và kết quả"
+          >0</textarea>
+        </div>
+        <div id="livePreview" class="live-preview" aria-live="polite"></div>
+        <div class="display-footer">
+          <span id="rawHint" class="raw-hint">Số thô: 0</span>
+          <div class="copy-group">
+            <button id="copyFormattedBtn" class="mini-btn" type="button" title="Copy số có dấu chấm (VD: 1.000.000)">Copy 1.000</button>
+            <button id="copyRawBtn" class="mini-btn" type="button" title="Copy số thô để dán vào Excel (VD: 1000000)">Copy thô</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="keypad" aria-label="Bàn phím máy tính">
+        <!-- Hàng 1: Dấu ngoặc & điều khiển -->
+        <button class="key key-fn key-sm" data-action="clear" type="button">AC</button>
+        <button class="key key-fn key-sm" data-paren="(" type="button" title="Mở ngoặc (">(</button>
+        <button class="key key-fn key-sm" data-paren=")" type="button" title="Đóng ngoặc )">)</button>
+        <button class="key key-fn key-sm" data-action="backspace" type="button" title="Xóa 1 ký tự (Backspace)">⌫</button>
+
+        <!-- Hàng 2 -->
+        <button class="key key-num" data-digit="7" type="button">7</button>
+        <button class="key key-num" data-digit="8" type="button">8</button>
+        <button class="key key-num" data-digit="9" type="button">9</button>
+        <button class="key key-op" data-op="/" type="button">÷</button>
+
+        <!-- Hàng 3 -->
+        <button class="key key-num" data-digit="4" type="button">4</button>
+        <button class="key key-num" data-digit="5" type="button">5</button>
+        <button class="key key-num" data-digit="6" type="button">6</button>
+        <button class="key key-op" data-op="*" type="button">×</button>
+
+        <!-- Hàng 4 -->
+        <button class="key key-num" data-digit="1" type="button">1</button>
+        <button class="key key-num" data-digit="2" type="button">2</button>
+        <button class="key key-num" data-digit="3" type="button">3</button>
+        <button class="key key-op" data-op="-" type="button">−</button>
+
+        <!-- Hàng 5 -->
+        <button class="key key-num" data-digit="0" type="button">0</button>
+        <button class="key key-num key-zeros" data-zeros="000" type="button" title="Thêm 3 số 0 nhanh (k)">000</button>
+        <button class="key key-num" data-action="decimal" type="button">,</button>
+        <button class="key key-op" data-op="+" type="button">+</button>
+
+        <!-- Hàng 6 -->
+        <button class="key key-fn key-sm" data-action="percent" type="button">%</button>
+        <button class="key key-fn key-sm" data-action="negate" type="button" title="Đổi dấu âm/dương">±</button>
+        <button class="key key-eq key-wide" data-action="equals" type="button">=</button>
+      </section>
+      <div class="phone-home-bar" aria-hidden="true"></div>
+    </main>
+
+    <aside class="history-card" aria-label="Lịch sử phép tính">
+      <div class="history-header">
+        <h2>Lịch sử tính</h2>
+        <button id="clearHistoryBtn" class="mini-btn" type="button">Xóa hết</button>
+      </div>
+      <p class="history-tip">Bấm vào một dòng để lấy lại kết quả.</p>
+      <ul id="historyList" class="history-list">
+        <li class="history-empty">Chưa có phép tính nào</li>
+      </ul>
+      <div class="shortcut-box">
+        <span>Phím tắt:</span>
+        <code>0-9</code> <code>+ - * /</code> <code>Enter</code> <code>Esc</code> <code>Backspace</code> <code>k</code> (+000)
+      </div>
+    </aside>
+  </div>
+
+  <div id="updateModal" class="update-modal" hidden role="dialog" aria-modal="true" aria-labelledby="updateModalTitle">
+    <div class="update-card">
+      <h3 id="updateModalTitle">Có bản cập nhật mới</h3>
+      <p id="updateModalNotes" class="update-notes"></p>
+      <div id="updateProgressWrap" class="update-progress-wrap" hidden>
+        <div class="update-progress-track">
+          <div id="updateProgressFill" class="update-progress-fill"></div>
+        </div>
+        <div id="updateStatusText" class="update-status-text">Đang chuẩn bị...</div>
+      </div>
+      <div id="updateModalActions" class="update-actions">
+        <button id="updateLaterBtn" class="mini-btn" type="button">Để sau</button>
+        <button id="updateNowBtn" class="update-primary-btn" type="button">Cập nhật ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
